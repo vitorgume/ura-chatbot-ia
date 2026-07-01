@@ -1,12 +1,8 @@
 package com.guminteligencia.ura_chatbot_ia.application.usecase;
 
-import com.guminteligencia.ura_chatbot_ia.application.gateways.RelatorioGateway;
 import com.guminteligencia.ura_chatbot_ia.application.usecase.dto.RelatorioContatoDto;
-import com.guminteligencia.ura_chatbot_ia.application.usecase.dto.RelatorioOnlineDto;
 import com.guminteligencia.ura_chatbot_ia.application.usecase.mensagem.MensagemUseCase;
-import com.guminteligencia.ura_chatbot_ia.domain.Cliente;
 import com.guminteligencia.ura_chatbot_ia.domain.OutroContato;
-import com.guminteligencia.ura_chatbot_ia.domain.Vendedor;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.Row;
@@ -20,7 +16,6 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.Base64;
 import java.util.List;
 
@@ -32,7 +27,6 @@ public class RelatorioUseCase {
     private final ClienteUseCase clienteUseCase;
     private final OutroContatoUseCase outroContatoUseCase;
     private final MensagemUseCase mensagemUseCase;
-    private final RelatorioGateway gateway;
 
     @Scheduled(cron = "0 0 17 * * MON-FRI")
     public void enviarRelatorioDiarioVendedores() {

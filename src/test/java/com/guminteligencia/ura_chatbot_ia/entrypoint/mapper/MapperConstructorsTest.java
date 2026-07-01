@@ -9,7 +9,6 @@ class MapperConstructorsTest {
     @Test
     void deveInstanciarMappersParaCobrirConstrutoresPadrao() {
         assertNotNull(new AdministradorMapper());
-        assertNotNull(new ChatMapper());
         assertNotNull(new ClienteMapper());
         assertNotNull(new LoginMapper());
         assertNotNull(new MensagemConversaMapper());

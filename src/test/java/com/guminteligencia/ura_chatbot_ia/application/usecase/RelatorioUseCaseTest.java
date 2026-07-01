@@ -1,10 +1,10 @@
 package com.guminteligencia.ura_chatbot_ia.application.usecase;
 
-import com.guminteligencia.ura_chatbot_ia.application.gateways.RelatorioGateway;
 import com.guminteligencia.ura_chatbot_ia.application.usecase.dto.RelatorioContatoDto;
-import com.guminteligencia.ura_chatbot_ia.application.usecase.dto.RelatorioOnlineDto;
 import com.guminteligencia.ura_chatbot_ia.application.usecase.mensagem.MensagemUseCase;
-import com.guminteligencia.ura_chatbot_ia.domain.*;
+import com.guminteligencia.ura_chatbot_ia.domain.OutroContato;
+import com.guminteligencia.ura_chatbot_ia.domain.Regiao;
+import com.guminteligencia.ura_chatbot_ia.domain.Segmento;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
@@ -20,7 +20,7 @@ import java.time.LocalDateTime;
 import java.util.Base64;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -34,9 +34,6 @@ class RelatorioUseCaseTest {
 
     @Mock
     private MensagemUseCase mensagemUseCase;
-
-    @Mock
-    private RelatorioGateway gateway;
 
     @InjectMocks
     private RelatorioUseCase useCase;
